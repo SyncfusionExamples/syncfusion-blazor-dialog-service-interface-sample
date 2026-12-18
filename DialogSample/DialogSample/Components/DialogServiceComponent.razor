@@ -1,0 +1,50 @@
+﻿@using DialogSample.Services
+@inject IAppDialogService DialogService
+
+<button class="delete-btn" @onclick="ShowDialog">
+    Delete
+</button>
+
+<p>@message</p>
+
+@code {
+
+    private string message = string.Empty;
+
+    private async Task ShowDialog()
+    {
+        bool result = await DialogService.ConfirmAsync(
+            "Are you sure?",
+            "Confirmation");
+
+        message = result
+            ? "Deleted"
+            : "Cancelled";
+    }
+}
+<style>
+    .delete-btn {
+        background-color: #dc3545;
+        color: #ffffff;
+        border: none;
+        border-radius: 4px;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
+
+        .delete-btn:active {
+            background-color: #bd2130;
+        }
+
+        .delete-btn:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+</style>

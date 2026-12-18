@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DialogSample.Tests/DialogSample.Tests.csproj" />
+  <Project Path="DialogSample/DialogSample.csproj" />
+</Solution>
